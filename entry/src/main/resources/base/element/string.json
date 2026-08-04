@@ -1,0 +1,36 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Plugin routing framework for round wearable screens"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Wearable home screen hosting complication plugins around a circular path"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Plugin Router"
+    },
+    {
+      "name": "app_title",
+      "value": "PLUGIN ROUTER"
+    },
+    {
+      "name": "bezel_bottom",
+      "value": "HARMONY API 24"
+    },
+    {
+      "name": "link_label",
+      "value": "Open docs"
+    },
+    {
+      "name": "link_unavailable",
+      "value": "No app on this watch can open that link."
+    },
+    {
+      "name": "reason_internet",
+      "value": "Load the linked documentation page in the in-app viewer"
+    }
+  ]
+}

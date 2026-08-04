@@ -1,0 +1,104 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "wearable"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    // Schemes this app is allowed to ask about with bundleManager.canOpenLink(). Querying a
+    // scheme that is not listed here throws 17700056 rather than returning false, so the link
+    // probe in ExternalLinkHandler depends on this list. It grants no ability to OPEN anything.
+    "querySchemes": [
+      "https",
+      "http",
+      "hwplugin"
+    ],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "ohos.want.action.home"
+            ]
+          },
+          {
+            // Deep link into this app. This is the only link path guaranteed to resolve on a
+            // watch, because it needs no browser to be installed. The action/entity are string
+            // literals because @ohos.ability.wantConstant is deprecated since 9 and its
+            // replacement has no Action enum.
+            "actions": [
+              "ohos.want.action.viewData"
+            ],
+            "entities": [
+              "entity.system.browsable"
+            ],
+            "uris": [
+              {
+                "scheme": "hwplugin",
+                "host": "route"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extensionAbilities": [
+      {
+        "name": "EntryBackupAbility",
+        "srcEntry": "./ets/entrybackupability/EntryBackupAbility.ets",
+        "type": "backup",
+        "exported": false,
+        "metadata": [
+          {
+            "name": "ohos.extension.backup",
+            "resource": "$profile:backup_config"
+          }
+        ],
+      },
+      {
+        // Provider for EmbeddedComponent. Packaged but never started on a wearable — the
+        // component is device-gated to PCs/2-in-1s and tablets. Must be same-bundle as the host.
+        "name": "EmbeddedProviderAbility",
+        "srcEntry": "./ets/extensionability/EmbeddedProviderAbility.ets",
+        "description": "In-bundle embedded UI provider (inert on wearable).",
+        "type": "embeddedUI",
+        "exported": false
+      }
+    ],
+    "requestPermissions": [
+      {
+        // Required by the in-app Web viewer, which fetches the page from THIS process.
+        //
+        // It is NOT what makes openLink/startAbility/Hyperlink work — those open no socket, they
+        // hand the URL to AbilityManagerService to find another app, and the watch has no browser
+        // to find. INTERNET gates network egress (@ohos.net.*, @ohos.request, Web), which is why
+        // it only became necessary once the app stopped delegating and started rendering the page
+        // itself. system_grant: granted at install, no runtime prompt.
+        "name": "ohos.permission.INTERNET",
+        "reason": "$string:reason_internet",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      }
+    ]
+  }
+}
